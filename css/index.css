@@ -1,0 +1,174 @@
+:root {
+    --primary: #1e3c72;
+    --secondary: #2a5298;
+    --accent: #00ddeb;
+    --text-light: #ffffff;
+    --bg-dark: #0f1c3a;
+    --bg-light: rgba(255, 255, 255, 0.1);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    padding: 25px 50px;
+    box-shadow: var(--shadow);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    animation: slideInDown 0.8s ease-out;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.navbar .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 20px;
+    padding: 15px 30px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    position: relative;
+    font-weight: 600;
+}
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 5px;
+    left: 50%;
+    background: var(--accent);
+    transition: all 0.4s ease;
+}
+.navbar a:hover::after {
+    width: 80%;
+    left: 10%;
+}
+.navbar a:hover {
+    background: var(--accent);
+    color: var(--primary);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px);
+}
+.navbar .brand {
+    font-size: 36px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--accent);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s ease;
+}
+.navbar .brand:hover {
+    transform: scale(1.05);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 30px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+.hero-content {
+    max-width: 1000px;
+    animation: fadeInUp 1.4s ease-out;
+    z-index: 1;
+}
+.hero h1 {
+    font-size: 72px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+}
+.hero p {
+    font-size: 30px;
+    font-weight: 300;
+    margin-bottom: 60px;
+    color: var(--text-light);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    line-height: 1.6;
+}
+.hero .btn {
+    padding: 18px 60px;
+    font-size: 22px;
+    background: var(--accent);
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+.hero .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent);
+    transition: all 0.5s ease;
+}
+.hero .btn:hover::before {
+    left: 0;
+}
+.hero .btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    background: var(--secondary);
+    color: var(--text-light);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+    opacity: 0.2;
+    z-index: 0;
+    animation: moveTexture 25s linear infinite;
+}
+
+@keyframes moveTexture {
+    0% { background-position: 0 0; }
+    100% { background-position: 100% 100%; }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 20px 30px; }
+    .navbar .brand { font-size: 28px; }
+    .navbar a { font-size: 16px; padding: 10px 20px; }
+    .hero h1 { font-size: 48px; }
+    .hero p { font-size: 20px; }
+    .hero .btn { padding: 14px 40px; font-size: 18px; }
+}

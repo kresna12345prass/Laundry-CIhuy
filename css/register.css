@@ -1,0 +1,120 @@
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+.register-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 50px;
+    max-width: 550px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    animation: zoomIn 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+.register-card h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 35px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+.form-group input {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    font-size: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+.form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 221, 235, 0.5);
+    background: #fff;
+}
+.form-group i.icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+.form-group input:focus + i.icon {
+    color: var(--accent);
+}
+.form-group .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.form-group .toggle-password:hover {
+    color: var(--accent);
+}
+.btn-register {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: var(--accent);
+    border: none;
+    border-radius: 15px;
+    color: var(--text-light);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+.btn-register:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.btn-back {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: transparent;
+    border: 2px solid var(--secondary);
+    border-radius: 15px;
+    color: var(--secondary);
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.btn-back:hover {
+    background: var(--secondary);
+    color: var(--text-light);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
